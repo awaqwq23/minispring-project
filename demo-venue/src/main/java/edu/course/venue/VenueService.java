@@ -7,7 +7,8 @@ import edu.course.minispring.Qualifier;
  * 场地登记业务实现。
  *
  * <p>角色：代理模式中的 RealSubject；同时也是策略模式的 Context，
- * 通过构造器注入的 {@link NoticeSender} 策略发送通知，{@code @Qualifier} 在装配时选择邮件策略。
+ * 通过构造器注入的 {@link NoticeSender} 策略发送通知，{@code @Qualifier} 在装配时选择
+ * 经过装饰器增强的邮件策略。
  */
 public final class VenueService implements VenueOperations {
     private final VenueStore store;
