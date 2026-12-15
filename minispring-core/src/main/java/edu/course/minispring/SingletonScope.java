@@ -3,17 +3,23 @@ package edu.course.minispring;
 import java.util.LinkedHashMap;
 import java.util.function.Supplier;
 
+/**
+ * 策略模式：单例作用域的具体策略。
+ *
+ * <p>按 Bean 名称缓存同一个 {@link BeanInstance}，关闭容器时按创建逆序销毁原始对象。
+ */
 final class SingletonScope implements Scope {
     private final LinkedHashMap<String, BeanInstance> cache = new LinkedHashMap<>();
 
-    public Object get(String name, Supplier<BeanInstance> creator) {
+    @Override
+    public BeanInstance get(String name, Supplier<BeanInstance> creator) {
         BeanInstance instance = cache.get(name);
         if (instance == null) {
-            // A nested creation may insert other names before its parent completes.
+            // 创建当前 Bean 时可能递归创建其他 Bean 并先写入缓存，因此完成后才缓存当前实例。
             instance = creator.get();
             cache.put(name, instance);
         }
-        return instance.exposed();
+        return instance;
     }
 
     void destroyAll() {

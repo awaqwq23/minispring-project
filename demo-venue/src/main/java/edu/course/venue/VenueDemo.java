@@ -3,6 +3,13 @@ package edu.course.venue;
 import edu.course.minispring.MiniApplicationContext;
 import edu.course.minispring.ScopeType;
 
+/**
+ * 场地登记演示入口，也是对象装配点（Composition Root）。
+ *
+ * <p>显式注册两个通知策略：campusNotice 与 emailNotice，再由 VenueService 构造器上的
+ * {@code @Qualifier("emailNotice")} 选定邮件策略。通过 {@link VenueOperations} 获取的是
+ * 经过代理增强的对象，而不会拿到实现类本身。
+ */
 public final class VenueDemo {
     private VenueDemo() {}
 

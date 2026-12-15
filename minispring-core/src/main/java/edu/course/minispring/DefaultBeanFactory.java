@@ -6,6 +6,12 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
 
+/**
+ * 容器核心工厂：读取 BeanDefinition 并反射创建对象。
+ *
+ * <p>同时也是策略模式的 Context：{@link #resolve} 按 Bean 定义中的作用域类型选择
+ * {@link Scope} 策略；{@link #create} 负责工厂式的反射构造与依赖装配。
+ */
 final class DefaultBeanFactory implements BeanFactory {
     private final BeanDefinitionRegistry registry;
     private final Runnable requireRunning;
@@ -22,11 +28,13 @@ final class DefaultBeanFactory implements BeanFactory {
         this.proxies = proxies;
     }
 
+    @Override
     public Object getBean(String name) {
         requireRunning.run();
         return resolve(registry.named(name));
     }
 
+    @Override
     public <T> T getBean(Class<T> type) {
         requireRunning.run();
         return type.cast(dependency(type, null));
@@ -47,7 +55,8 @@ final class DefaultBeanFactory implements BeanFactory {
     }
 
     private Object resolve(BeanDefinition bean) {
-        return scopes.get(bean.scope()).get(bean.name(), () -> create(bean));
+        // 策略模式：把“是否复用、何时创建”委托给当前作用域策略。
+        return scopes.get(bean.scope()).get(bean.name(), () -> create(bean)).exposed();
     }
 
     private BeanInstance create(BeanDefinition bean) {

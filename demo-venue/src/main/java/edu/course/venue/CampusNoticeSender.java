@@ -3,6 +3,9 @@ package edu.course.venue;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * 策略模式：站内信通知的具体策略。
+ */
 public final class CampusNoticeSender implements NoticeSender {
     public record Notice(String recipient, String message) {}
 

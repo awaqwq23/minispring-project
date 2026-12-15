@@ -1,5 +1,8 @@
 package edu.course.library;
 
+/**
+ * 模板方法模式：具体子类，实现可变步骤 {@link #loanDays}。
+ */
 public class BorrowWorkflow extends AbstractBorrowWorkflow {
     private final BorrowPolicyRouter policies;
 

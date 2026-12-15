@@ -3,6 +3,12 @@ package edu.course.minispring;
 import java.util.Objects;
 import java.util.function.Consumer;
 
+/**
+ * 外观模式（Facade）：向业务方提供统一的容器入口。
+ *
+ * <p>把注册表、Bean 工厂、代理创建、作用域策略和访问统计等子系统的协作封装在
+ * {@code register/start/getBean/close} 之后。调用方不需要直接接触内部工厂与装饰器。
+ */
 public final class MiniApplicationContext implements AutoCloseable, BeanFactory {
     private enum State {
         NEW,
