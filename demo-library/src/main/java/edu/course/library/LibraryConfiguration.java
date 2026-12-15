@@ -3,6 +3,13 @@ package edu.course.library;
 import edu.course.minispring.MiniApplicationContext;
 import edu.course.minispring.ScopeType;
 
+/**
+ * 图书模块的装配入口（Composition Root）。
+ *
+ * <p>在这里选择通知实现：sms=true 时注册 {@link SmsNoticeAdapter} 适配器，
+ * 否则注册 {@link EmailNoticeSender}；两者对业务都表现为 {@link NoticeSender} 目标接口。
+ * 观察者名单在 {@link #connectListeners} 中通过发布者注册。
+ */
 public final class LibraryConfiguration {
     private LibraryConfiguration() {}
 
@@ -26,6 +33,7 @@ public final class LibraryConfiguration {
         ctx.register("auditListener", AuditListener.class, ScopeType.SINGLETON);
     }
 
+    /** 观察者模式：向主题注册通知监听者和审计监听者。 */
     public static void connectListeners(MiniApplicationContext ctx) {
         BorrowEventPublisher publisher = ctx.getBean(BorrowEventPublisher.class);
         publisher.addListener(ctx.getBean(NoticeListener.class));
