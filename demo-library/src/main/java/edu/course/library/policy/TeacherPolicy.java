@@ -1,4 +1,4 @@
-package edu.course.library;
+package edu.course.library.policy;
 
 public class TeacherPolicy implements BorrowPolicy {
     public int days() {

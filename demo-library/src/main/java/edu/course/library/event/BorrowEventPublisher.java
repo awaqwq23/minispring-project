@@ -1,4 +1,4 @@
-package edu.course.library;
+package edu.course.library.event;
 
 import java.util.ArrayList;
 import java.util.List;

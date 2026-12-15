@@ -1,3 +1,3 @@
-package edu.course.library;
+package edu.course.library.model;
 
 public record BorrowRecord(String borrower, String bookId, int days) {}

@@ -1,4 +1,6 @@
-package edu.course.library;
+package edu.course.library.policy;
+
+import edu.course.library.model.BorrowerType;
 
 public class BorrowPolicyRouter {
     private final StudentPolicy student;

@@ -1,5 +1,18 @@
 package edu.course.library;
 
+import edu.course.library.event.AuditListener;
+import edu.course.library.event.BorrowEventPublisher;
+import edu.course.library.event.NoticeListener;
+import edu.course.library.model.BookStore;
+import edu.course.library.model.BorrowRecordStore;
+import edu.course.library.notice.EmailNoticeSender;
+import edu.course.library.notice.LegacySmsClient;
+import edu.course.library.notice.SmsGatewayRecorder;
+import edu.course.library.notice.SmsNoticeAdapter;
+import edu.course.library.policy.BorrowPolicyRouter;
+import edu.course.library.policy.StudentPolicy;
+import edu.course.library.policy.TeacherPolicy;
+import edu.course.library.workflow.BorrowWorkflow;
 import edu.course.minispring.MiniApplicationContext;
 import edu.course.minispring.ScopeType;
 

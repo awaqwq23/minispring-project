@@ -1,5 +1,17 @@
 package edu.course.library;
 
+import edu.course.library.event.AuditListener;
+import edu.course.library.event.NoticeListener;
+import edu.course.library.model.Book;
+import edu.course.library.model.BookState;
+import edu.course.library.model.BookStore;
+import edu.course.library.model.BorrowRecordStore;
+import edu.course.library.model.BorrowRequest;
+import edu.course.library.model.BorrowerType;
+import edu.course.library.notice.EmailNoticeSender;
+import edu.course.library.notice.NoticeDeliveryException;
+import edu.course.library.notice.NoticeSender;
+import edu.course.library.notice.SmsGatewayRecorder;
 import edu.course.minispring.MiniApplicationContext;
 
 public final class LibraryDemo {

@@ -1,4 +1,7 @@
-package edu.course.library;
+package edu.course.library.event;
+
+import edu.course.library.model.BorrowRecord;
+import edu.course.library.notice.NoticeSender;
 
 public class NoticeListener implements BorrowListener {
     private final NoticeSender sender;

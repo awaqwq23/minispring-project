@@ -1,4 +1,4 @@
-package edu.course.library;
+package edu.course.library.notice;
 
 public final class LegacySmsClient {
     private final SmsGatewayRecorder recorder;
