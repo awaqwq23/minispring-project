@@ -1,4 +1,4 @@
-package edu.course.library;
+package edu.course.library.model;
 
 import java.util.Objects;
 import java.util.function.IntSupplier;

@@ -1,4 +1,4 @@
-package edu.course.library;
+package edu.course.library.notice;
 
 /**
  * 适配器模式：被适配的旧接口（Adaptee），使用方不能直接依赖它。

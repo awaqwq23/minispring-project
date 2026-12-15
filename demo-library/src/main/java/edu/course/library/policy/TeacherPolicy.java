@@ -1,4 +1,4 @@
-package edu.course.library;
+package edu.course.library.policy;
 
 /**
  * 策略模式：教师借期具体策略。

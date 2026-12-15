@@ -1,4 +1,7 @@
-package edu.course.library;
+package edu.course.library.event;
+
+import edu.course.library.model.BorrowRecord;
+import edu.course.library.notice.NoticeSender;
 
 /**
  * 观察者模式：具体观察者，收到借阅成功事件后通过通知渠道策略发送通知。

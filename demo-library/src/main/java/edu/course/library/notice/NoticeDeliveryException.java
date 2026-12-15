@@ -1,4 +1,4 @@
-package edu.course.library;
+package edu.course.library.notice;
 
 public class NoticeDeliveryException extends RuntimeException {
     public NoticeDeliveryException(String recipient) {

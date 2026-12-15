@@ -3,6 +3,11 @@ package edu.course.tests;
 import static org.junit.jupiter.api.Assertions.*;
 
 import edu.course.library.*;
+import edu.course.library.event.*;
+import edu.course.library.model.*;
+import edu.course.library.notice.*;
+import edu.course.library.policy.*;
+import edu.course.library.workflow.*;
 import edu.course.minispring.MiniApplicationContext;
 
 import org.junit.jupiter.api.Test;

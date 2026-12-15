@@ -1,5 +1,9 @@
 package edu.course.library;
 
+import edu.course.library.model.BookStore;
+import edu.course.library.model.BorrowRecord;
+import edu.course.library.model.BorrowRequest;
+import edu.course.library.workflow.BorrowWorkflow;
 import edu.course.minispring.Monitored;
 
 /**

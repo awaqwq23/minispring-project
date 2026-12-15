@@ -1,4 +1,4 @@
-package edu.course.library;
+package edu.course.library.model;
 
 /**
  * 状态模式：每个枚举常量是一个具体状态，负责决定本状态下允许的动作及下一状态。

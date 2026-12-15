@@ -1,4 +1,4 @@
-package edu.course.library;
+package edu.course.library.notice;
 
 /**
  * 适配器模式：通知目标（Target）接口。

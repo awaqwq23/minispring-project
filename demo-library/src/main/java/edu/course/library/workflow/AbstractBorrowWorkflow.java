@@ -1,4 +1,12 @@
-package edu.course.library;
+package edu.course.library.workflow;
+
+import edu.course.library.event.BorrowEventPublisher;
+import edu.course.library.event.BorrowSucceededEvent;
+import edu.course.library.model.Book;
+import edu.course.library.model.BookStore;
+import edu.course.library.model.BorrowRecord;
+import edu.course.library.model.BorrowRecordStore;
+import edu.course.library.model.BorrowRequest;
 
 /**
  * 模板方法模式：定义借阅流程的固定骨架。

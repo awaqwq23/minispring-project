@@ -1,4 +1,10 @@
-package edu.course.library;
+package edu.course.library.workflow;
+
+import edu.course.library.event.BorrowEventPublisher;
+import edu.course.library.model.BookStore;
+import edu.course.library.model.BorrowRecordStore;
+import edu.course.library.model.BorrowRequest;
+import edu.course.library.policy.BorrowPolicyRouter;
 
 /**
  * 模板方法模式：具体子类，实现可变步骤 {@link #loanDays}。

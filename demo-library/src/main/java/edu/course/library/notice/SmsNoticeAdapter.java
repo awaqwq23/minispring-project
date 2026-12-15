@@ -1,4 +1,4 @@
-package edu.course.library;
+package edu.course.library.notice;
 
 /**
  * 适配器模式：对象适配器（Adapter）。
