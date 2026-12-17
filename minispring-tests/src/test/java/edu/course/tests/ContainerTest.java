@@ -74,6 +74,21 @@ public class ContainerTest {
         public BadConstructor(History h) {}
     }
 
+    public static class PrivateOnly {
+        private PrivateOnly() {}
+    }
+
+    public abstract static class AbstractComponent {}
+
+    public static class UnregisteredCollaborator {}
+
+    public record NeedsUnregistered(UnregisteredCollaborator dep) {}
+
+    public static class InvalidInitSignature {
+        @Init
+        public void start(String unexpected) {}
+    }
+
     public static class NoInterface {
         @Monitored
         public void run() {}
@@ -307,5 +322,31 @@ public class ContainerTest {
         assertThrows(IllegalStateException.class, () -> ctx.getBean("plain"));
         ctx.close();
         assertThrows(IllegalStateException.class, () -> ctx.getBean("work"));
+    }
+
+    @Test
+    void extra_coreContainerGuards() {
+        try (var ctx = new MiniApplicationContext(trace::add)) {
+            assertThrows(
+                    IllegalArgumentException.class,
+                    () -> ctx.register(" ", History.class, SINGLETON));
+            assertThrows(
+                    IllegalArgumentException.class,
+                    () -> ctx.register("iface", Action.class, SINGLETON));
+            assertThrows(
+                    IllegalArgumentException.class,
+                    () -> ctx.register("abs", AbstractComponent.class, SINGLETON));
+
+            ctx.register("privateOnly", PrivateOnly.class, SINGLETON);
+            ctx.register("needsMissing", NeedsUnregistered.class, SINGLETON);
+            ctx.register("badInit", InvalidInitSignature.class, SINGLETON);
+            ctx.start();
+
+            assertThrows(IllegalStateException.class, () -> ctx.getBean("privateOnly"));
+            var missing =
+                    assertThrows(IllegalStateException.class, () -> ctx.getBean("needsMissing"));
+            assertTrue(missing.getMessage().contains("UnregisteredCollaborator"));
+            assertThrows(IllegalStateException.class, () -> ctx.getBean("badInit"));
+        }
     }
 }
