@@ -64,11 +64,19 @@ java -cp "minispring-core/target/classes;demo-library/target/classes" edu.course
 
 ## 测试覆盖范围
 
-`minispring-tests` 包含以下测试套件：
+`minispring-tests` 包含以下测试套件（共 21 个 JUnit 5 测试用例）：
 
-- **框架核心测试**：`T01`–`T13` 及额外异常场景测试
-- **场地示例测试**：`T14`（场地登记场景）
-- **图书借阅测试**：`T15`–`T18`（借阅规则、事件与通知场景）
+- **框架核心测试（`ContainerTest`，15 项）**：`T01`–`T13` 及容器注册/状态/构造/初始化边界异常场景测试
+- **场地示例测试（`VenueTest`，1 项）**：`T14`（场地登记场景）
+- **图书借阅测试（`LibraryTest`，5 项）**：`T15`–`T18`（借阅规则、状态、事件、短信适配与容器集成场景）
+
+## 团队分工
+
+| 成员 | 负责方向 | 核心内容与设计模式 |
+| --- | --- | --- |
+| 李颜铭 | MiniSpring 核心容器与对象管理 | `minispring-core` 中的 IoC、`BeanDefinition`、显式注册与查找、反射创建、构造器依赖注入、`@Qualifier`、`singleton`/`prototype`、生命周期、循环依赖检测及自动扫描扩展原理；工厂思想、策略模式、外观模式；`T01`–`T08` 及核心容器边界测试 |
+| 陈宏宇 | MiniSpring AOP 框架扩展与场地登记 | `minispring-core` 中的 JDK 动态代理、`@Monitored`、日志与耗时拦截器、责任链、`BeanFactory` 访问统计，以及 `demo-venue` 场地登记系统；代理模式、责任链模式、装饰器模式；`T09`–`T14` 测试 |
+| 冯博文 | 图书借阅系统与第三方接口适配 | 完整 `demo-library`（学生/教师借期规则、图书状态管理、借阅归还流程、借阅记录、成功事件、通知与审计监听器、第三方短信适配及 MiniSpring 集成）；策略模式、状态模式、模板方法模式、观察者模式、适配器模式；`T15`–`T18` 测试 |
 
 ## 设计约束与说明
 

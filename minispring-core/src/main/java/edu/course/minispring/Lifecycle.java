@@ -4,6 +4,9 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 
+/**
+ * 生命周期回调辅助类：通过反射查找并校验唯一的 {@link Init} 或 {@link Destroy} 方法并执行。
+ */
 final class Lifecycle {
     static void invoke(Object target, Class<? extends Annotation> annotation) {
         Method callback = null;

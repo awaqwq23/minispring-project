@@ -4,6 +4,13 @@ import java.lang.reflect.Modifier;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Bean 定义注册表：保存容器认识的所有 {@link BeanDefinition}，并提供按名称和按类型查找。
+ *
+ * <p>当前由 {@link MiniApplicationContext#register} 显式写入定义；若后续扩展
+ * {@code @Component} 目录扫描，扫描器也只需复用本注册表登记定义，无需改动
+ * {@link DefaultBeanFactory} 的创建与依赖装配流程。
+ */
 final class BeanDefinitionRegistry {
     private final Map<String, BeanDefinition> definitions = new LinkedHashMap<>();
 
